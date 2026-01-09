@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Busana Mobile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ec4899" />
+</head>
+<body class="bg-gray-100"><!-- Header Mobile --><header class="bg-white shadow sticky top-0 z-50">
+  <div class="flex items-center justify-between px-4 py-3">
+    <h1 class="text-xl font-bold text-pink-600">Toko Busana</h1>
+    <button onclick="toggleCart()" class="relative">
+      🛒
+      <span id="cartCount" class="absolute -top-2 -right-2 bg-pink-600 text-white text-xs px-2 rounded-full">0</span>
+    </button>
+  </div>
+</header><!-- Hero Mobile --><section class="bg-pink-100 px-4 py-10 text-center">
+  <h2 class="text-2xl font-bold mb-2">Fashion Kekinian</h2>
+  <p class="text-sm mb-4">Belanja mudah langsung dari HP</p>
+  <div class="flex gap-2 justify-center">
+    <a href="#produk" class="bg-pink-600 text-white px-4 py-2 rounded-lg text-sm">Belanja</a>
+    <a href="#market" class="bg-white text-pink-600 px-4 py-2 rounded-lg text-sm">Marketplace</a>
+  </div>
+</section><!-- Marketplace Mobile --><section id="market" class="px-4 py-6">
+  <div class="grid grid-cols-3 gap-2 text-xs">
+    <a href="https://shopee.co.id" class="bg-orange-500 text-white py-3 rounded-xl text-center">Shopee</a>
+    <a href="https://tokopedia.com" class="bg-green-500 text-white py-3 rounded-xl text-center">Tokopedia</a>
+    <a href="https://tiktok.com/shop" class="bg-black text-white py-3 rounded-xl text-center">TikTok</a>
+  </div>
+</section><!-- Produk Mobile --><section id="produk" class="px-4 pb-24">
+  <h3 class="font-bold mb-3">Produk</h3>
+  <div class="grid grid-cols-2 gap-3"><div class="bg-white rounded-xl shadow">
+  <img src="a.jpg" class="rounded-t-xl" />
+  <div class="p-2 text-sm">
+    <p class="font-semibold">Dress Wanita</p>
+    <p class="text-pink-600 font-bold">Rp199k</p>
+    <button onclick="addToCart('Dress Wanita',199000)" class="mt-2 w-full bg-pink-600 text-white py-1 rounded-lg">+ Keranjang</button>
+  </div>
+</div>
+
+<div class="bg-white rounded-xl shadow">
+  <img src="a.jpg" class="rounded-t-xl" />
+  <div class="p-2 text-sm">
+    <p class="font-semibold">Hijab Premium</p>
+    <p class="text-pink-600 font-bold">Rp99k</p>
+    <button onclick="addToCart('Hijab Premium',99000)" class="mt-2 w-full bg-pink-600 text-white py-1 rounded-lg">+ Keranjang</button>
+  </div>
+</div>
+
+  </div>
+</section><!-- Cart Drawer --><div id="cart" class="fixed bottom-0 left-0 right-0 bg-white shadow-2xl rounded-t-2xl p-4 hidden">
+  <h3 class="font-bold mb-2">Keranjang</h3>
+  <ul id="cartItems" class="text-sm"></ul>
+  <p class="font-bold mt-2">Total: Rp <span id="total">0</span></p>
+  <button onclick="checkout()" class="mt-3 w-full bg-green-600 text-white py-2 rounded-lg">Checkout WhatsApp</button>
+</div><!-- Bottom Nav --><nav class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-2 text-xs">
+  <a href="#produk">🏠 Home</a>
+  <a href="#market">🛍️ Market</a>
+  <button onclick="toggleCart()">🛒 Cart</button>
+</nav><script>
+let cart=[];
+function addToCart(n,p){cart.push({n,p});document.getElementById('cartCount').innerText=cart.length}
+function toggleCart(){document.getElementById('cart').classList.toggle('hidden');renderCart()}
+function renderCart(){let t=0,l=document.getElementById('cartItems');l.innerHTML='';cart.forEach(i=>{t+=i.p;l.innerHTML+=<li>${i.n} - Rp ${i.p.toLocaleString()}</li>});document.getElementById('total').innerText=t.toLocaleString()}
+function checkout(){let m='Halo saya pesan:%0A';cart.forEach(i=>m+=- ${i.n}%0A);window.open('https://wa.me/628xxxxxxxxxx?text='+m)}
+</script><script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+
+	{
+  "name": "Toko Busana",
+  "short_name": "Busana",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+self.addEventListener('install', () => {
+  console.log('Service Worker installed');
+});
+</script></body>
+</html>
